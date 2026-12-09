@@ -97,9 +97,14 @@
       border: 8px solid #fff; border-radius: 20px; overflow: hidden;
       background: linear-gradient(135deg, #f7dce0, #f9ece7);
       box-shadow: 0 12px 32px rgba(120,75,85,.13);
-      aspect-ratio: 16 / 10; display: grid; place-items: center;
+      min-height: 180px; display: grid; place-items: center;
     }
-    .photo-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    /* Tampilkan foto utuh tanpa memotong wajah atau bagian penting. */
+    .photo-frame img {
+      display: block; width: 100%; height: auto; max-height: 520px;
+      object-fit: contain; object-position: center;
+    }
+    [hidden] { display: none !important; }
     .photo-placeholder {
       padding: 24px; text-align: center; color: #9d6877;
       font: 13px/1.8 Arial, sans-serif;
@@ -197,10 +202,9 @@
     <section class="card">
       <div class="photo-wrap">
         <div class="photo-frame" id="photoFrame">
-          <div class="photo-placeholder" id="photoPlaceholder">
+          <div class="photo-placeholder" id="photoPlaceholder" hidden>
             <strong>Our little memory</strong>
-            Đặt ảnh của hai chúng mình vào cùng thư mục<br>
-            và đổi tên ảnh thành <b>couple.jpg</b> nhé.
+            Một kỷ niệm nhỏ dành riêng cho chúng mình. ♡
           </div>
           <img id="couplePhoto" src="couple.jpg" alt="Một kỷ niệm của chúng mình" hidden>
         </div>
